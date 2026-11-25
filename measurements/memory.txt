@@ -1,0 +1,19 @@
+== 512 keygen
+             1720320  maximum resident set size
+              966920  peak memory footprint
+== 512 sign
+             1933312  maximum resident set size
+             1130760  peak memory footprint
+== 512 verify
+             1933312  maximum resident set size
+             1130760  peak memory footprint
+== 1024 keygen
+             1736704  maximum resident set size
+              983304  peak memory footprint
+== 1024 sign
+             2113536  maximum resident set size
+             1310984  peak memory footprint
+== 1024 verify
+             2129920  maximum resident set size
+             1327368  peak memory footprint
+11:08  up 2 days, 13:08, 9 users, load averages: 30.44 31.10 26.96

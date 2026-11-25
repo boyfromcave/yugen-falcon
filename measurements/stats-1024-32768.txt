@@ -1,0 +1,7 @@
+Falcon-1024: 32768 signatures (256 keys x 128 messages)
+  attempts: 1 -> 32739, 2 -> 29
+  retry rate (attempts > 1): 29 / 32768 = 0.00089
+  hash-to-point draws: mean 1092.2, max 1128
+  squared norm: mean 58066685 (0.826 of beta^2 = 70265242), max 65673997 (0.935)
+  compressed s2 bits: mean 9834, max 9912, capacity 9912 (padded 1280 bytes)
+nice -n 10 target/release/examples/stats 1024 256 128  221.44s user 1.18s system 72% cpu 5:05.22 total

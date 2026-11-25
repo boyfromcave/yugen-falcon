@@ -1,0 +1,7 @@
+Falcon-512: 8192 signatures (64 keys x 128 messages)
+  attempts: 1 -> 8192
+  retry rate (attempts > 1): 0 / 8192 = 0.00000
+  hash-to-point draws: mean 546.0, max 569
+  squared norm: mean 28146260 (0.827 of beta^2 = 34034726), max 33087771 (0.972)
+  compressed s2 bits: mean 4909, max 4976, capacity 5000 (padded 666 bytes)
+nice -n 10 target/release/examples/stats 512 64 128  26.42s user 0.13s system 54% cpu 48.786 total

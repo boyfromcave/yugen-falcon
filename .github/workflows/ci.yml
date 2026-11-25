@@ -1,0 +1,38 @@
+# CI for yugen-falcon: fmt (report only), clippy and the test suite. No scheduled, sleeping or
+# polling jobs; one run per push or pull request, or by manual dispatch.
+name: ci
+
+on:
+  push:
+    branches: [upgrade/yugen]
+  pull_request:
+    branches: [upgrade/yugen]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      # The published sources are kept byte-identical to the revision the node and wallet pin,
+      # so formatting is reported, not enforced.
+      - name: fmt (report only)
+        continue-on-error: true
+        run: cargo fmt -p yugen-falcon -- --check
+      - name: clippy
+        run: cargo clippy -p yugen-falcon --all-targets --locked --no-deps
+      - name: test
+        run: cargo test --workspace --release --locked

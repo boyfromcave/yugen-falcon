@@ -1,0 +1,22 @@
+# fn-dsa-kgen 0.3.0 (Thomas Pornin, Unlicense), vendored and edited by scripts/vendor.sh.
+# Do not edit by hand: change the script and run it.
+[package]
+name = "yugen-fn-dsa-kgen"
+version = "0.3.0"
+edition = "2021"
+license = "Unlicense"
+publish = false
+
+[dependencies]
+fn-dsa-comm = { version = "=0.3.0", default-features = false, features = ["no_avx2"] }
+zeroize = { version = "1.8", default-features = false, features = ["zeroize_derive"] }
+
+[dev-dependencies]
+hex = "0.4.3"
+num-bigint = "0.4.3"
+num-traits = "0.2"
+sha2 = "0.10"
+
+# The edits leave cfg predicates that name no declared feature (they are false).
+[lints.rust]
+unexpected_cfgs = "allow"

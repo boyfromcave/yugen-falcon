@@ -1,0 +1,39 @@
+[package]
+name = "yugen-falcon"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Yugen: bit-reproducible Falcon-512 key generation, deterministic signing and verification"
+license = "MIT"
+publish = false
+
+[features]
+default = ["sign"]
+# Key generation and signing. Without it the crate is the verifier only.
+sign = ["dep:yugen-fn-dsa-kgen", "dep:yugen-fn-dsa-sign", "dep:zeroize"]
+
+[dependencies]
+fn-dsa-comm = { version = "=0.3.0", default-features = false, features = ["no_avx2"] }
+fn-dsa-vrfy = { version = "=0.3.0", default-features = false, features = ["no_avx2"] }
+yugen-fn-dsa-kgen = { path = "vendor/yugen-fn-dsa-kgen", optional = true }
+yugen-fn-dsa-sign = { path = "vendor/yugen-fn-dsa-sign", optional = true }
+zeroize = { version = "1.8", default-features = false, optional = true }
+
+[dev-dependencies]
+hex = "0.4.3"
+# Differential tests only: upstream's unedited crates. Their signer uses native
+# floating point on arm64 (NEON) and x86-64 (SSE2). `no_avx2` because fn-dsa-comm
+# is built with it here and upstream's AVX2 code needs the other half.
+fn-dsa-kgen = { version = "=0.3.0", features = ["no_avx2"] }
+fn-dsa-sign = { version = "=0.3.0", features = ["no_avx2"] }
+
+# The independent verifier (PQClean falcon-padded-512, C): native targets only.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+pqcrypto-falcon = "=0.4.1"
+pqcrypto-traits = "0.3"
+
+[workspace]
+members = [".", "vendor/yugen-fn-dsa-kgen", "vendor/yugen-fn-dsa-sign"]
+
+[profile.test]
+opt-level = 2

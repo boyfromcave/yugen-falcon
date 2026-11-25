@@ -1,0 +1,10 @@
+load before: 13:02  up 2 days, 15:02, 9 users, load averages: 7.44 20.05 34.65
+Falcon-512: working state on the stack: key generator 26624 B, signer 59336 B, verifier 1092 B
+  keygen: median 2.7 ms, mean 2.9 ms, max 6.2 ms (100 keys)
+  sign (key decode + basis + sampling): median 1.04 ms (100 signatures)
+  verify: median 0.016 ms
+Falcon-1024: working state on the stack: key generator 53248 B, signer 118600 B, verifier 2116 B
+  keygen: median 10.8 ms, mean 12.5 ms, max 39.3 ms (100 keys)
+  sign (key decode + basis + sampling): median 2.25 ms (100 signatures)
+  verify: median 0.032 ms
+load after: 13:02  up 2 days, 15:02, 9 users, load averages: 7.44 20.05 34.65
